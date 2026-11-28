@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mek/mek.dart';
-import 'package:mek/src/core/_log.dart';
 import 'package:mek/src/notifiers/notifier_mount.dart';
 import 'package:mek/src/notifiers/notifier_observer.dart';
 import 'package:mek/src/riverpod/notifiers/_mutation.dart';

@@ -10,7 +10,7 @@ scripts:
   activate: dart pub global activate --source=path .
 
 dependencies:
-
+  mekart: { path: ../mekart }
   collection: ^1.19.1
   meta: ^1.19.0
 

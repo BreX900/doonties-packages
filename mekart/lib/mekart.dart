@@ -21,4 +21,5 @@ export 'src/errors.dart';
 export 'src/fixed.dart';
 export 'src/i_collections_extensions.dart';
 export 'src/identifiable.dart';
+export 'src/logger.dart';
 export 'src/task_queue.dart';

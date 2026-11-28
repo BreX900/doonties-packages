@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer' as pck_dev;
 
 import 'package:flutter/foundation.dart';
+// ignore: depend_on_referenced_packages
 import 'package:logging/logging.dart';
 import 'package:mek/src/logs/crashlytics.dart';
 

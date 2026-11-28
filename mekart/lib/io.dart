@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:mekart/src/logger.dart';
+
 extension DirectoryExtension on Directory {
   File file(String path) => File('${this.path}${Platform.pathSeparator}$path');
 
@@ -9,4 +11,10 @@ extension DirectoryExtension on Directory {
     if (existsSync()) return;
     createSync(recursive: recursive);
   }
+}
+
+void reportToConsoleUsingStd(LogRecord record) {
+  stdout.writeln('[${record.level.name}] ${record.message}');
+  if (record.error case final error?) stderr.writeln(error);
+  if (record.stackTrace case final stackTrace?) stderr.writeln(stackTrace);
 }

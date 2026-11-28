@@ -21,7 +21,7 @@ export 'src/form/validation/validation_localizations.dart';
 export 'src/form/validation/validation_translations.dart';
 export 'src/form/validation/validation_translator.dart';
 export 'src/logs/crashlytics.dart';
-export 'src/logs/observers.dart';
+export 'src/logs/mek_log_utils.dart';
 export 'src/logs/report_log_records.dart';
 export 'src/notifiers/cursor_data.dart';
 export 'src/notifiers/debounced_notifier.dart';
