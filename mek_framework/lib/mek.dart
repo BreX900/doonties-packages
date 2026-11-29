@@ -1,10 +1,9 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 library;
 
 export 'package:rivertion/rivertion.dart';
 
 export 'src/core/either.dart';
+export 'src/core/heavy_lock.dart';
 export 'src/core/typedefs.dart';
 export 'src/data/mek_failure.dart';
 export 'src/data/nil.dart';

@@ -22,7 +22,9 @@ final class const Union2$2<T, T1 extends T, T2 extends T>._(@override final T2 v
   this : super._();
 }
 
+@Deprecated('In favour of Union')
 sealed class Either<L, R> {
+  @Deprecated('In favour of Union')
   const Either();
 
   L? get leftOrNull => when((left) => left, (_) => null);
@@ -31,7 +33,9 @@ sealed class Either<L, R> {
   bool get isLeft => when((_) => true, (_) => false);
   bool get isRight => when((_) => false, (_) => true);
 
+  @Deprecated('In favour of Union')
   const factory Either.left(L value) = LeftEither<L, R>;
+  @Deprecated('In favour of Union')
   const factory Either.right(R value) = RightEither<L, R>;
 
   T when<T>(T Function(L value) left, T Function(R value) right);
@@ -51,9 +55,11 @@ sealed class Either<L, R> {
   }
 }
 
+@Deprecated('In favour of Union')
 class LeftEither<L, R> extends Either<L, R> with Equatable {
   final L value;
 
+  @Deprecated('In favour of Union')
   const LeftEither(this.value);
 
   @override
@@ -63,9 +69,11 @@ class LeftEither<L, R> extends Either<L, R> with Equatable {
   List<Object?> get props => [value];
 }
 
+@Deprecated('In favour of Union')
 class RightEither<L, R> extends Either<L, R> with Equatable {
   final R value;
 
+  @Deprecated('In favour of Union')
   const RightEither(this.value);
 
   @override

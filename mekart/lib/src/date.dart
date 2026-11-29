@@ -131,6 +131,9 @@ class Date implements Comparable<Date> {
   String toString() => toJson();
 
   static String _padNumber(int value, int width) => value.toString().padLeft(width, '0');
+
+  static Date max(Date a, Date b) => a.isAfter(b) ? a : b;
+  static Date min(Date a, Date b) => a.isBefore(b) ? a : b;
 }
 
 extension DateTimeAsDate on DateTime {

@@ -42,6 +42,7 @@ dependencies:
   equatable: ^2.0.8
   fast_immutable_collections: ^11.2.0
   rivertion: ^5.0.1
+  synchronized: ^3.6.1+1
   #  rivertion: { path: ../../../packages/rivertion }
 
   nested: ^1.0.0

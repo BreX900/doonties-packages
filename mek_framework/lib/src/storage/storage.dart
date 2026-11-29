@@ -43,7 +43,8 @@ mixin LazyStorage<T> on StorageBase<T> {
   static LazyStorage<Object?> create(String? directoryPath) =>
       platform.createLocalLazyStorage(directoryPath);
 
-  LazyValueStorage<T> value(String key) => _LazyValueStorageWithCodec<T, T>(this, key, .none<T>());
+  LazyValueStorage<R> value<R>(String key, StorageCodec<R, T> codec) =>
+      _LazyValueStorageWithCodec(this, key, codec);
 
   Stream<T> watch(String key);
 
