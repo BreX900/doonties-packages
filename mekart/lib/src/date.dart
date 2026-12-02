@@ -7,11 +7,11 @@ class DateRange {
 
   const DateRange({required this.start, required this.end});
 
-  bool contains(Date dateTime) => dateTime.isAfter(start) && dateTime.isBefore(end);
+  bool contains(Date date) => date.isAfter(start) && date.isBefore(end);
 
-  bool containsOrEquals(Date dateTime) {
-    if (dateTime.isBefore(start)) return false;
-    if (dateTime.isAfter(end)) return false;
+  bool containsOrEquals(Date date) {
+    if (date.isBefore(start)) return false;
+    if (date.isAfter(end)) return false;
     return true;
   }
 
@@ -106,7 +106,7 @@ class Date implements Comparable<Date> {
 
   DateTime asDateTime() => _value;
 
-  DateTime toDateTime() => _value.toLocal();
+  DateTime toDateTime() => DateTime(_value.year, _value.month, _value.day);
 
   bool isBefore(Date other) => _value.isBefore(other._value);
   bool isBeforeOrEqual(Date other) => _value.isBefore(other._value) || _value == other._value;

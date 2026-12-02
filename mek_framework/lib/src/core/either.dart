@@ -2,23 +2,24 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 
-sealed class Union2<T, T1 extends T, T2 extends T> {
+sealed class Union2<T1, T2> {
   const Union2._();
 
-  T get value;
+  const factory Union2.t1(T1 value) = Union2T1<T1, T2>._;
 
-  const factory Union2.$1(T1 value) = Union2$1<T, T1, T2>._;
+  const factory Union2.t2(T2 value) = Union2T2<T1, T2>._;
 
-  const factory Union2.$2(T2 value) = Union2$2<T, T1, T2>._;
+  R map<R>({required R Function(T1 $1) t1, required R Function(T2 $2) t2}) => switch (this) {
+    Union2T1<T1, T2>(:final value) => t1(value),
+    Union2T2<T1, T2>(:final value) => t2(value),
+  };
 }
 
-final class const Union2$1<T, T1 extends T, T2 extends T>._(@override final T1 value)
-    extends Union2<T, T1, T2> {
+final class const Union2T1<T1, T2>._(final T1 value) extends Union2<T1, T2> {
   this : super._();
 }
 
-final class const Union2$2<T, T1 extends T, T2 extends T>._(@override final T2 value)
-    extends Union2<T, T1, T2> {
+final class const Union2T2<T1, T2>._(final T2 value) extends Union2<T1, T2> {
   this : super._();
 }
 
