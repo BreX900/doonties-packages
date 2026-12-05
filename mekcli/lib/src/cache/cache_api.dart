@@ -1,5 +1,5 @@
+import 'package:mekart/mekart.dart';
 import 'package:mekcli/src/cache/cache_store.dart';
-import 'package:mekcli/src/cli_utils.dart';
 
 const String _validityExtraKey = 'cache.validity';
 const String _isFromExtraKey = 'cache.isFromCache';

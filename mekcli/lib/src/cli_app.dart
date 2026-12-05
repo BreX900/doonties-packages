@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:logging/logging.dart';
+import 'package:mekart/io.dart';
+import 'package:mekart/mekart.dart';
 import 'package:mekcli/src/cli_utils.dart';
 
 enum CliExceptionType { executionSkipped, executionEmpty }
@@ -47,7 +48,7 @@ void runCliApp(CliApp Function(ProviderRef ref) creator) {
 void runWithRef(FutureOr<void> Function(ProviderRef ref) body) => _runWithRef(body);
 
 void _runWithRef(FutureOr<void> Function(ProviderContainer container) body) {
-  final logSub = reportLogRecords();
+  Logger.reporter = reportToConsoleUsingStd;
   final container = ProviderContainer();
 
   Zone.current.runGuarded(() async {
@@ -59,22 +60,6 @@ void _runWithRef(FutureOr<void> Function(ProviderContainer container) body) {
       exitCode = exception.exitCode;
     } finally {
       container.dispose();
-      await logSub.cancel();
-    }
-  });
-}
-
-StreamSubscription<LogRecord> reportLogRecords() {
-  lg.level = kDebugMode ? Level.ALL : Level.CONFIG;
-  return lg.onRecord.listen((record) {
-    if (record.level < Level.SEVERE) {
-      stdout.writeln(record);
-      if (record.error != null) stdout.writeln(record.error);
-      if (record.stackTrace != null) stdout.writeln(record.stackTrace);
-    } else {
-      stdout.writeln(record);
-      stderr.writeln('${record.error}\n${record.stackTrace}');
-      exitCode = 1;
     }
   });
 }
