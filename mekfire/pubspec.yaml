@@ -23,11 +23,11 @@ scripts:
 dependencies:
   flutter: { sdk: flutter }
 
-  firebase_auth: ^6.5.4
+  firebase_auth: ^7.1.0
 
   rxdart: ^0.28.0
 
-  flutter_riverpod: ^3.3.2
+  flutter_riverpod: ^3.5.0
   reactive_forms: ^18.2.2
   mek: { path: ../mek_framework }
   mekart: { path: ../mekart }

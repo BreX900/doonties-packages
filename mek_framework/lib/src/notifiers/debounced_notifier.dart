@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_riverpod/misc.dart';
-import 'package:mek/src/data/optional.dart';
+import 'package:mekart/mekart.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 extension DebouncedNotifierProviderExtension<T> on ProviderListenable<DebouncedState<T>> {

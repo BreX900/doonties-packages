@@ -2,12 +2,10 @@ library;
 
 export 'package:rivertion/rivertion.dart';
 
-export 'src/core/either.dart';
 export 'src/core/heavy_lock.dart';
 export 'src/core/typedefs.dart';
 export 'src/data/mek_failure.dart';
 export 'src/data/nil.dart';
-export 'src/data/optional.dart';
 export 'src/data/views.dart';
 export 'src/form/date_time_picker.dart';
 export 'src/form/form_utils.dart';

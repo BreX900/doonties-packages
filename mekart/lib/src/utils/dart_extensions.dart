@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:meta/meta.dart';
-
 abstract final class Comparators {
   static Comparator<T> by<T, K extends Comparable<Object>>(K Function(T element) keyOf) {
     return (a, b) => keyOf(a).compareTo(keyOf(b));
@@ -349,20 +347,6 @@ extension FutureExtensions on Future<Object?> {
       // ignore
     }
   }
-}
-
-@immutable
-final class Optional<T> {
-  final T value;
-
-  const Optional(this.value);
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) || other is Optional<T> && value == other.value;
-
-  @override
-  int get hashCode => 1 ^ value.hashCode;
 }
 
 FutureOr<List<T>> waitAll<T>(Iterable<FutureOr<T>> entries) {
