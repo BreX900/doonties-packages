@@ -21,6 +21,6 @@ final class _ProviderObserver extends ProviderObserver {
   @override
   void providerDidFail(ProviderObserverContext context, Object error, StackTrace stackTrace) {
     final details = FlutterErrorDetails(library: 'riverpod', exception: error, stack: stackTrace);
-    FlutterError.onError?.call(details);
+    FlutterError.presentError(details);
   }
 }

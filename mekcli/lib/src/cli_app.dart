@@ -28,6 +28,16 @@ abstract class App {
   ProviderRef get ref => _ref!;
 
   Future<void>? run();
+
+  // static Future<void> execute(App app) async {
+  //   final container = ProviderContainer();
+  //   app._ref = container;
+  //   try {
+  //     await app.run();
+  //   } finally {
+  //     container.dispose();
+  //   }
+  // }
 }
 
 void runApp(App app) {
@@ -93,11 +103,20 @@ class ProviderContainer implements ProviderRef {
     }
   }
 
+  void clean() {
+    _disposeProviders();
+    _providers.clear();
+  }
+
   void dispose() {
+    _disposeProviders();
+    _providers = const {};
+  }
+
+  void _disposeProviders() {
     for (final instance in _providers.values) {
       Zone.current.runGuarded(instance.dispose);
     }
-    _providers = const {};
   }
 }
 
