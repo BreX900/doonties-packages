@@ -18,7 +18,7 @@ scripts:
 
   generate-rivertion: dart run rivertion --templates=reactive_forms --output=lib/src/source
 
-  upgrade-dependencies: dart pub upgrade --unlock-transitive --major-versions --tighten
+  upgrade-dependencies: dart pub upgrade --unlock-transitive --tighten
 
   # Integration tools
   integration: dart pub global run rps check-format && dart pub global run rps analyze && dart pub global run rps test
@@ -40,7 +40,7 @@ dependencies:
   meta: ^1.17.0
   decimal: ^3.2.4
   equatable: ^2.0.8
-  fast_immutable_collections: ^11.2.0
+  fast_immutable_collections: '>=11.0.0 <13.0.0'
   rivertion: ^5.0.1
   synchronized: ^3.6.1+1
   #  rivertion: { path: ../../../packages/rivertion }

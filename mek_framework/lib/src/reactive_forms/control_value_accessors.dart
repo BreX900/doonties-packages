@@ -75,7 +75,7 @@ class _ControlDecimalAccessor extends ControlValueAccessor<Fixed, String> {
   @override
   String? modelToViewValue(Fixed? modelValue) {
     if (modelValue == null) return null;
-    return format.format(isPercent ? modelValue * Fixed.hundred : modelValue);
+    return format.format((isPercent ? modelValue * Fixed.hundred : modelValue).toDecimal());
   }
 
   @override

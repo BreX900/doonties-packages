@@ -17,7 +17,8 @@ extension on Rational {
   Decimal toFixedDecimal() => toDecimal(scaleOnInfinitePrecision: Fixed.defaultPrecision);
 }
 
-extension type Fixed(Decimal _decimal) implements Decimal {
+@immutable
+class const Fixed(final Decimal _decimal) implements Comparable<Fixed> {
   static int defaultPrecision = 12;
 
   static final Fixed zero = Fixed(Decimal.zero);
@@ -27,7 +28,7 @@ extension type Fixed(Decimal _decimal) implements Decimal {
 
   factory Fixed.fromInt(int value) => Fixed(Decimal.fromInt(value));
   static Fixed parse(String value) => Fixed(Decimal.parse(value));
-  factory Fixed.fromDouble(double value) => Fixed(value.toFixed());
+  factory Fixed.fromDouble(double value) => value.toFixed();
   factory Fixed.fromJson(String value) => Fixed.parse(value);
 
   static T max<T extends Decimal>(T a, T b) => a > b ? a : b;
@@ -37,25 +38,42 @@ extension type Fixed(Decimal _decimal) implements Decimal {
   Fixed log(int exponent) =>
       math_lib.pow(toDouble(), (Fixed.one / Fixed.fromInt(exponent)).toDouble()).toFixed();
 
-  @redeclare
   Fixed operator -() => Fixed(-_decimal);
 
-  @redeclare
   Fixed operator +(Fixed other) => Fixed(_decimal + other._decimal);
 
-  @redeclare
   Fixed operator -(Fixed other) => Fixed(_decimal - other._decimal);
 
-  @redeclare
   Fixed operator *(Fixed other) => Fixed(_decimal * other._decimal);
 
-  @redeclare
   Fixed operator /(Fixed other) => Fixed((_decimal / other._decimal).toFixedDecimal());
 
-  @redeclare
+  bool operator >(Fixed other) => _decimal > other._decimal;
+
+  bool operator >=(Fixed other) => _decimal >= other._decimal;
+
+  bool operator <(Fixed other) => _decimal < other._decimal;
+
+  bool operator <=(Fixed other) => _decimal <= other._decimal;
+
   Fixed abs() => Fixed(_decimal.abs());
 
+  double toDouble() => _decimal.toDouble();
+
   Decimal toDecimal() => _decimal;
+
+  BigInt toBigInt() => _decimal.toBigInt();
+
+  String toJson() => _decimal.toJson();
+
+  @override
+  int compareTo(Fixed other) => _decimal.compareTo(other._decimal);
+
+  @override
+  bool operator ==(Object other) => other is Fixed && _decimal == other._decimal;
+
+  @override
+  int get hashCode => _decimal.hashCode;
 }
 
 extension ToFixedIntExtension on int {
@@ -79,4 +97,45 @@ extension IterableFixedExtensions on Iterable<Fixed> {
 //     }
 //     return result;
 //   }
+// }
+
+// extension type Fixed(Decimal _decimal) implements Decimal {
+//   static int defaultPrecision = 12;
+//
+//   static final Fixed zero = Fixed(Decimal.zero);
+//   static final Fixed one = Fixed(Decimal.one);
+//   static final Fixed ten = Fixed.fromInt(10);
+//   static final Fixed hundred = Fixed.fromInt(100);
+//
+//   factory Fixed.fromInt(int value) => Fixed(Decimal.fromInt(value));
+//   static Fixed parse(String value) => Fixed(Decimal.parse(value));
+//   factory Fixed.fromDouble(double value) => Fixed(value.toFixed());
+//   factory Fixed.fromJson(String value) => Fixed.parse(value);
+//
+//   static T max<T extends Decimal>(T a, T b) => a > b ? a : b;
+//
+//   static T min<T extends Decimal>(T a, T b) => a > b ? b : a;
+//
+//   Fixed log(int exponent) =>
+//       math_lib.pow(toDouble(), (Fixed.one / Fixed.fromInt(exponent)).toDouble()).toFixed();
+//
+//   @redeclare
+//   Fixed operator -() => Fixed(-_decimal);
+//
+//   @redeclare
+//   Fixed operator +(Fixed other) => Fixed(_decimal + other._decimal);
+//
+//   @redeclare
+//   Fixed operator -(Fixed other) => Fixed(_decimal - other._decimal);
+//
+//   @redeclare
+//   Fixed operator *(Fixed other) => Fixed(_decimal * other._decimal);
+//
+//   @redeclare
+//   Fixed operator /(Fixed other) => Fixed((_decimal / other._decimal).toFixedDecimal());
+//
+//   @redeclare
+//   Fixed abs() => Fixed(_decimal.abs());
+//
+//   Decimal toDecimal() => _decimal;
 // }
