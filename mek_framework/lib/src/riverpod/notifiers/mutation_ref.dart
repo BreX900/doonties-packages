@@ -1,15 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
-import 'package:meta/meta.dart';
+import 'package:mek/src/notifiers/notifier_mount.dart';
 
-abstract class MutationRef {
+abstract class MutationRef with Disposable, DisposableMixin {
   final ProviderContainer _ref;
   var _dependencies = <ProviderListenable<Object?>, ProviderSubscription>{};
-  var _mounted = false;
 
   MutationRef(this._ref);
-
-  bool get mounted => _mounted;
 
   T read<T>(ProviderListenable<T> provider) {
     debugEnsureIsMounted();
@@ -43,18 +40,12 @@ abstract class MutationRef {
         as ProviderSubscription<T>;
   }
 
-  @protected
-  void debugEnsureIsMounted() {
-    assert(!mounted, 'MutationRef is not mounted!');
-  }
-
-  @protected
-  @mustCallSuper
+  @override
   void dispose() {
-    _mounted = false;
     for (final subscription in _dependencies.values) {
       subscription.close();
     }
     _dependencies = const {};
+    super.dispose();
   }
 }

@@ -28,6 +28,11 @@ class const Fixed(final Decimal _decimal) implements Comparable<Fixed> {
 
   factory Fixed.fromInt(int value) => Fixed(Decimal.fromInt(value));
   static Fixed parse(String value) => Fixed(Decimal.parse(value));
+  static Fixed? tryParse(String value) {
+    final decimal = Decimal.tryParse(value);
+    return decimal != null ? Fixed(decimal) : null;
+  }
+
   factory Fixed.fromDouble(double value) => value.toFixed();
   factory Fixed.fromJson(String value) => Fixed.parse(value);
 

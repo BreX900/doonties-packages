@@ -8,7 +8,7 @@ extension IdentifiableIterableExtensions<T extends Identifiable<K>, K extends Ob
     for (final element in this) {
       if (element.id == id) return element;
     }
-    throw StateError('Not found "$T" with id "$id" ');
+    throw IdentifiableNotFound<T, K>(id);
   }
 
   T? getByNullId(K? id) => id != null ? getById(id) : null;
@@ -28,4 +28,13 @@ extension IdentifiableIterableExtensions<T extends Identifiable<K>, K extends Ob
     }
     return false;
   }
+}
+
+/// Thrown by [IdentifiableIterableExtensions.getById] when no element has the given id.
+///
+/// It is a [StateError] to stay compatible with code that already catches it.
+class IdentifiableNotFound<T extends Identifiable<K>, K extends Object> extends StateError {
+  final K id;
+
+  IdentifiableNotFound(this.id) : super('Not found "$T" with id "$id" ');
 }

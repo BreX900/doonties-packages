@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mek/src/riverpod/notifiers/mutation_controller.dart';
+import 'package:mek/src/riverpod/notifiers/mutation_controller_v1.dart';
 
 mixin MutableStateMixin<T extends StatefulWidget> on State<T> {
   ModalRoute<dynamic>? _route;
@@ -52,7 +53,7 @@ mixin MutableStateMixin<T extends StatefulWidget> on State<T> {
 
   @optionalTypeArgs
   MutationController<R> mutation<R>() {
-    final controller = MutationController<R>.internal(_readContainer, _controller);
+    final controller = MutationControllerV1<R>.internal(_readContainer, _controller);
     _mutators.add(controller);
     return controller;
   }

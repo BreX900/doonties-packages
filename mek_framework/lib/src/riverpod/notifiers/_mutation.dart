@@ -11,9 +11,6 @@ class MutationRefImpl<TArg> extends MutationRef {
     debugEnsureIsMounted();
     _delegate.updateProgress(_arg, value);
   }
-
-  @override
-  void dispose() => super.dispose();
 }
 
 abstract class MutationDelegate<TArg> {

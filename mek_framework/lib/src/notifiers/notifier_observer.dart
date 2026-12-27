@@ -7,7 +7,7 @@ class NotifierObserver {
 
   const NotifierObserver();
 
-  void onUncaughtError(ChangeNotifier notifier, Object error, StackTrace stackTrace) {
+  void onUncaughtError(Listenable notifier, Object error, StackTrace stackTrace) {
     Zone.current.handleUncaughtError(error, stackTrace);
   }
 }
