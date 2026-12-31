@@ -1,20 +1,16 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mekart/mekart.dart';
 
-class Crashlytics {
+abstract class Crashlytics {
+  static late final Crashlytics instance;
+  static late final ProviderObserver providerObserver;
+
   const Crashlytics._();
 
-  static const Crashlytics none = Crashlytics._();
+  void log(LogRecord record);
 
-  Future<void> log(String message) async {}
+  void reportDartError(Object error, StackTrace stackTrace);
 
-  Future<void> reportError({
-    required String? message,
-    required Object error,
-    StackTrace? stackTrace,
-  }) async {}
-
-  Future<void> reportFlutterError({
-    required String? message,
-    required FlutterErrorDetails error,
-  }) async {}
+  void reportFlutterError({required FlutterErrorDetails details});
 }

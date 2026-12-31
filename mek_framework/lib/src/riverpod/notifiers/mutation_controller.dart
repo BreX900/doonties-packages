@@ -14,11 +14,8 @@ typedef DataMutationListenerV2<Result> = FutureOr<void> Function(Result result);
 typedef ResultMutationListenerV2<Result> = FutureOr<void> Function(Object? error, Result? result);
 
 abstract mixin class MutationController<T>
-    implements ValueListenable<MutationState<T>>, Disposable, MutationDelegate<void> {
+    implements ValueNotifier<MutationState<T>>, Disposable, MutationDelegate<void> {
   factory MutationController(WidgetRef ref) => MutationControllerV1(ref);
-
-  // ignore: avoid_setters_without_getters
-  set value(MutationState<T> value);
 
   void call<R extends T>(
     Future<R> Function(MutationRef ref) mutator, {

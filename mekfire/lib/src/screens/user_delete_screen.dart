@@ -110,7 +110,7 @@ class _UserDeleteScreenState extends ConsumerState<UserDeleteScreenBase> {
         title: const Text('Delete user?'),
         flexibleSpace: Consumer(
           builder: (context, scope, _) {
-            final progress = ref.watch(_mutation.provider.select((state) => state.progressOrNull));
+            final progress = ref.watch(_mutation.provider.select((state) => state.progress));
             return FlexibleLinearProgressBar(visible: isMutating, value: progress);
           },
         ),
