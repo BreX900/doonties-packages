@@ -36,9 +36,9 @@ class const Fixed(final Decimal _decimal) implements Comparable<Fixed> {
   factory Fixed.fromDouble(double value) => value.toFixed();
   factory Fixed.fromJson(String value) => Fixed.parse(value);
 
-  static T max<T extends Decimal>(T a, T b) => a > b ? a : b;
+  static Fixed max(Fixed a, Fixed b) => a > b ? a : b;
 
-  static T min<T extends Decimal>(T a, T b) => a > b ? b : a;
+  static Fixed min(Fixed a, Fixed b) => a > b ? b : a;
 
   Fixed log(int exponent) =>
       math_lib.pow(toDouble(), (Fixed.one / Fixed.fromInt(exponent)).toDouble()).toFixed();

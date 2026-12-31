@@ -11,6 +11,8 @@ sealed class Union2<T1, T2> {
     Union2T1<T1, T2>(:final value) => t1(value),
     Union2T2<T1, T2>(:final value) => t2(value),
   };
+
+  R when<R>(R Function(T1 value) t1, R Function(T2 value) t2) => map(t1: t1, t2: t2);
 }
 
 final class const Union2T1<T1, T2>._(final T1 value) extends Union2<T1, T2> {

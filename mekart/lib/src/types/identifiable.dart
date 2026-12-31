@@ -1,9 +1,11 @@
-abstract class Identifiable<T extends Object> {
+abstract mixin class Identifiable<T extends Object> {
   T get id;
 }
 
 extension IdentifiableIterableExtensions<T extends Identifiable<K>, K extends Object>
     on Iterable<T> {
+  Iterable<K> get ids => map((e) => e.id);
+
   T getById(K id) {
     for (final element in this) {
       if (element.id == id) return element;
@@ -28,6 +30,8 @@ extension IdentifiableIterableExtensions<T extends Identifiable<K>, K extends Ob
     }
     return false;
   }
+
+  Iterable<T> whereByIds(Iterable<String> ids) => where((e) => ids.contains(e.id));
 }
 
 /// Thrown by [IdentifiableIterableExtensions.getById] when no element has the given id.

@@ -3,8 +3,7 @@ import 'dart:developer' as developer_lib;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mek/src/logs/crashlytics.dart';
-import 'package:mekart/mekart.dart'
-    '';
+import 'package:mekart/mekart.dart';
 
 class const LocalCrashlytics._() implements Crashlytics {
   static void ensureInitialized() {
